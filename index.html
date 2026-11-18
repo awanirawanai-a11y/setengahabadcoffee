@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>1/2 Abad Coffee - Menu</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,700&family=Inter:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        dark: {
+                            900: '#0a0a0a',
+                            800: '#141414',
+                            700: '#1a1a1a',
+                            600: '#2a2a2a',
+                            500: '#3a3a3a',
+                        },
+                        gold: {
+                            400: '#c9a96e',
+                            500: '#b8956a',
+                            600: '#a07d5a',
+                        },
+                        cream: {
+                            100: '#f5f0e8',
+                            200: '#e8e0d4',
+                            300: '#d4c9b8',
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['Playfair Display', 'serif'],
+                        display: ['Cormorant Garamond', 'serif'],
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0a0a0a;
+            color: #f5f0e8;
+        }
+        .font-display { font-family: 'Cormorant Garamond', serif; }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        
+        .menu-row {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 8px;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid #1a1a1a;
+        }
+        
+        .menu-name-col {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            min-width: 0;
+        }
+        
+        .menu-name-row {
+            display: flex;
+            align-items: baseline;
+            gap: 8px;
+        }
+        
+        .dotted-line {
+            flex: 1;
+            border-bottom: 1px dotted #3a3a3a;
+            min-width: 20px;
+            margin-bottom: 4px;
+        }
+        
+        .price-col {
+            text-align: right;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+        
+        .logo-pulse { animation: subtlePulse 4s ease-in-out infinite; }
+        @keyframes subtlePulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState } = React;
+
+        const LogoImg = ({ size = 44 }) => (
+            <img 
+                src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi4T3F8ReWBFRFo-upGrnXFoEtHaQ0DAwTWNE8aHBULTj5MMCC8I-8JDQ3xoaH58eKmEs0fXULf6eez29QuzkHsCamr_dbKpMqmw7RbdlKOF1Ooh9M71P3FzxiKoctEyQ4_s0sT-wGSLmLW84kxkSq8swXDhNJY8crnj_0cr73Yxtms6wPgAENsnFWO4sbA/s320/1_2_abad_coffee_hd.png"
+                alt="1/2 Abad Coffee"
+                width={size}
+                height={size}
+                className="rounded-full object-cover bg-white"
+            />
+        );
+
+        const menuData = [
+            {
+                id: "hemat",
+                number: "01",
+                category: "KOPI HEMAT",
+                subtitle: "Teman harian, harga bersahabat",
+                items: [
+                    { name: "Espresso", price: { single: 12000 } },
+                    { name: "Americano", price: { hot: 15000, iced: 17000 } },
+                    { name: "Kopi Tubruk", price: { single: 13000 } },
+                    { name: "Kopi Susu Abad", price: { hot: 17000, iced: 18000 }, badge: "BEST SELLER" },
+                    { name: "Kopi Susu Pandan", price: { iced: 19000 } },
+                    { name: "Vietnam Drip", price: { hot: 18000, iced: 19000 } }
+                ]
+            },
+            {
+                id: "klasik",
+                number: "02",
+                category: "KOPI KLASIK",
+                subtitle: "Resep timeless, rasa yang familiar",
+                items: [
+                    { name: "Cappuccino", price: { hot: 23000, iced: 25000 } },
+                    { name: "Caffe Latte", price: { hot: 23000, iced: 25000 }, badge: "BEST SELLER" },
+                    { name: "Flat White", price: { hot: 26000, iced: 28000 } },
+                    { name: "Mocha", price: { hot: 25000, iced: 27000 } },
+                    { name: "Caramel Latte", price: { hot: 25000, iced: 27000 } },
+                    { name: "Vanilla Latte", price: { hot: 25000, iced: 27000 } },
+                    { name: "Hazelnut Latte", price: { hot: 26000, iced: 28000 } }
+                ]
+            },
+            {
+                id: "signature",
+                number: "03",
+                category: "KOPI PREMIUM & SIGNATURE",
+                subtitle: "Karakter khas 1/2 Abad",
+                items: [
+                    { name: "Butterscotch Abad", price: { hot: 28000, iced: 30000 }, badge: "SIGNATURE" },
+                    { name: "Salted Caramel Latte", price: { hot: 28000, iced: 30000 } },
+                    { name: "Dirty Latte", price: { iced: 32000 } },
+                    { name: "Palm Sugar Latte", price: { hot: 26000, iced: 28000 } },
+                    { name: "Cinnamon Latte", price: { hot: 28000, iced: 30000 }, badge: "SIGNATURE" },
+                    { name: "Affogato", price: { iced: 32000 } },
+                    { name: "Spanish Latte", price: { hot: 28000, iced: 30000 } }
+                ]
+            },
+            {
+                id: "manual",
+                number: "04",
+                category: "MANUAL BREW",
+                subtitle: "Diseduh perlahan, dinikmati tenang",
+                note: "Pilih Biji: Arabika Jogja / Temanggung / Gayo / Toraja",
+                items: [
+                    { name: "V60 Pour Over", price: { single: 32000 } },
+                    { name: "Aeropress", price: { single: 32000 } },
+                    { name: "French Press", price: { single: 30000 } },
+                    { name: "Cold Brew", price: { single: 32000 } },
+                    { name: "Kopi Tubruk Spesial", price: { single: 25000 } }
+                ]
+            },
+            {
+                id: "nonkopi",
+                number: "05",
+                category: "NON-KOPI",
+                subtitle: "Untuk yang nggak minum kopi",
+                items: [
+                    { name: "Matcha Latte", price: { hot: 25000, iced: 27000 } },
+                    { name: "Chocolate", price: { hot: 23000, iced: 25000 } },
+                    { name: "Red Velvet Latte", price: { hot: 25000, iced: 27000 } },
+                    { name: "Taro Latte", price: { hot: 25000, iced: 27000 } },
+                    { name: "Lychee Tea", price: { iced: 22000 } },
+                    { name: "Lemon Tea", price: { hot: 18000, iced: 20000 } },
+                    { name: "Teh Melati / Teh Tarik", price: { hot: 15000, iced: 17000 } }
+                ]
+            },
+            {
+                id: "makanan",
+                number: "06",
+                category: "MAKANAN & CEMILAN",
+                subtitle: "Pendamping ngopi yang pas",
+                items: [
+                    { name: "Roti Bakar Coklat Keju", price: { single: 20000 } },
+                    { name: "Roti Bakar Abad", price: { single: 23000 }, badge: "BEST SELLER" },
+                    { name: "French Fries", price: { single: 18000 } },
+                    { name: "Cireng Rujak", price: { single: 18000 } },
+                    { name: "Mix Platter", price: { single: 35000 } },
+                    { name: "Croissant Butter", price: { single: 22000 } },
+                    { name: "Banana Cake / Brownies", price: { single: 20000 } },
+                    { name: "Nasi Goreng Abad", price: { single: 28000 }, badge: "BEST SELLER" },
+                    { name: "Rice Bowl Ayam Geprek", price: { single: 28000 } },
+                    { name: "Indomie Goreng / Kuah", price: { single: 18000 } }
+                ]
+            },
+            {
+                id: "paket",
+                number: "07",
+                category: "PAKET HEMAT",
+                subtitle: "Lebih irit, lebih puas",
+                items: [
+                    { name: "Paket Nongkrong", price: { single: 30000 }, badge: "HEMAT", desc: "Kopi Susu Abad + Cireng/Fries" },
+                    { name: "Paket Berdua", price: { single: 50000 }, badge: "HEMAT", desc: "2x Kopi + Roti Bakar" },
+                    { name: "Paket Pagi", price: { single: 35000 }, badge: "HEMAT", desc: "Americano/Latte + Croissant" },
+                    { name: "Paket Belajar", price: { single: 25000 }, badge: "HEMAT", desc: "Americano + Air + Free Refill Teh" }
+                ]
+            }
+        ];
+
+        const formatRupiah = (angka) => {
+            return new Intl.NumberFormat('id-ID', {
+                style: 'currency',
+                currency: 'IDR',
+                minimumFractionDigits: 0
+            }).format(angka).replace('IDR', 'Rp');
+        };
+
+        const PriceDisplay = ({ price }) => {
+            if (price.single) {
+                return (
+                    <span className="font-serif text-base text-cream-100 font-semibold">
+                        {formatRupiah(price.single)}
+                    </span>
+                );
+            }
+            return (
+                <div className="flex items-baseline gap-1.5 justify-end">
+                    {price.hot && (
+                        <span className="text-xs text-cream-300">
+                            HOT <span className="font-serif text-base text-cream-100 font-semibold">{formatRupiah(price.hot)}</span>
+                        </span>
+                    )}
+                    {price.hot && price.iced && (
+                        <span className="text-cream-300 text-xs">/</span>
+                    )}
+                    {price.iced && (
+                        <span className="text-xs text-cream-300">
+                            ICED <span className="font-serif text-base text-cream-100 font-semibold">{formatRupiah(price.iced)}</span>
+                        </span>
+                    )}
+                </div>
+            );
+        };
+
+        function App() {
+            return (
+                <div className="min-h-screen bg-dark-900">
+                    {/* Header */}
+                    <header className="bg-dark-900 border-b border-dark-600 sticky top-0 z-50">
+                        <div className="max-w-3xl mx-auto px-4 py-3 flex items-center gap-3">
+                            <LogoImg size={44} />
+                            <div>
+                                <h1 className="font-serif text-lg font-bold text-cream-100">1/2 Abad Coffee</h1>
+                                <p className="text-[10px] text-gold-400 tracking-widest">YOGYAKARTA • MENU & MODAL</p>
+                            </div>
+                        </div>
+                    </header>
+
+                    <main className="max-w-3xl mx-auto px-4 py-6">
+                        {/* Hero Section */}
+                        <div className="text-center mb-8 pb-6 border-b border-dark-600">
+                            <p className="text-[10px] tracking-[0.4em] text-gold-400 mb-4 uppercase">Sejak Setengah Abad Rasa</p>
+                            <h2 className="font-serif text-4xl md:text-5xl font-bold text-cream-100 mb-1">
+                                1/2 Abad <span className="font-display italic text-gold-400">Coffee</span>
+                            </h2>
+                            <div className="flex items-center justify-center gap-3 my-4">
+                                <div className="w-12 h-[1px] bg-gold-400"></div>
+                                <p className="text-lg tracking-[0.5em] text-cream-200">MENU</p>
+                                <div className="w-12 h-[1px] bg-gold-400"></div>
+                            </div>
+                            <p className="text-cream-300 text-sm max-w-md mx-auto leading-relaxed">
+                                Kopi yang jujur, suasana yang hangat. Diseduh dengan tenang, disajikan dengan cerita.
+                            </p>
+                        </div>
+
+                        {/* Legend */}
+                        <div className="flex flex-wrap justify-center gap-2 mb-8">
+                            <div className="px-4 py-1.5 rounded-full border border-gold-400 text-[11px] text-cream-100">
+                                ★ BEST SELLER = PALING DIPESAN
+                            </div>
+                            <div className="px-4 py-1.5 rounded-full border border-gold-400 text-[11px] text-cream-100">
+                                ◆ SIGNATURE = KHAS 1/2 ABAD
+                            </div>
+                            <div className="px-4 py-1.5 rounded-full border border-gold-400 text-[11px] text-cream-100">
+                                HARGA DALAM RUPIAH
+                            </div>
+                        </div>
+
+                        {/* Menu Sections */}
+                        <div className="space-y-10">
+                            {menuData.map((section) => (
+                                <section key={section.id} id={section.id}>
+                                    {/* Section Header */}
+                                    <div className="mb-5">
+                                        <div className="flex items-baseline gap-3 mb-1">
+                                            <span className="font-display italic text-4xl text-gold-400 font-bold">
+                                                {section.number}
+                                            </span>
+                                            <h3 className="font-serif text-2xl md:text-3xl font-bold text-cream-100 leading-tight">
+                                                {section.category}
+                                            </h3>
+                                        </div>
+                                        <p className="text-cream-300 text-sm ml-16">{section.subtitle}</p>
+                                        <div className="w-full h-[1px] bg-dark-600 mt-3"></div>
+                                    </div>
+
+                                    {section.note && (
+                                        <div className="mb-4 ml-16 text-xs text-gold-400 italic">
+                                            {section.note}
+                                        </div>
+                                    )}
+
+                                    {/* Menu Items - Grid Layout */}
+                                    <div className="space-y-0">
+                                        {section.items.map((item, idx) => (
+                                            <div key={idx} className="menu-row">
+                                                {/* Left: Name + Badge */}
+                                                <div className="menu-name-col">
+                                                    <div className="menu-name-row">
+                                                        <span className="font-serif text-base text-cream-100 font-medium">
+                                                            {item.name}
+                                                        </span>
+                                                    </div>
+                                                    {item.badge && (
+                                                        <div>
+                                                            <span className={`inline-block text-[9px] font-bold px-2.5 py-0.5 rounded-full tracking-wider ${
+                                                                item.badge === 'BEST SELLER' 
+                                                                    ? 'bg-gold-400 text-dark-900' 
+                                                                    : item.badge === 'SIGNATURE'
+                                                                    ? 'bg-dark-600 text-cream-100 border border-cream-300'
+                                                                    : 'bg-dark-600 text-gold-400 border border-gold-400'
+                                                            }`}>
+                                                                {item.badge}
+                                                            </span>
+                                                        </div>
+                                                    )}
+                                                    {item.desc && (
+                                                        <p className="text-[11px] text-cream-300 italic">{item.desc}</p>
+                                                    )}
+                                                </div>
+                                                
+                                                {/* Right: Price (aligned) */}
+                                                <div className="price-col">
+                                                    <PriceDisplay price={item.price} />
+                                                </div>
+                                            </div>
+                                        ))}
+                                    </div>
+                                </section>
+                            ))}
+                        </div>
+
+                        {/* Footer */}
+                        <footer className="mt-16 pt-8 border-t border-dark-600 text-center">
+                            <div className="mb-6">
+                                <p className="text-[10px] tracking-[0.3em] text-gold-400 uppercase mb-1">Est. Yogyakarta</p>
+                                <h4 className="font-serif text-xl text-cream-100 mb-1">1/2 Abad Coffee & Space</h4>
+                                <p className="text-xs italic text-cream-300">Where Timeless Meets Modern</p>
+                            </div>
+                            
+                            <div className="space-y-2 text-xs text-cream-300">
+                                <p>📍 Jl. Panjaitan, Badegan, Melikan, Kec. Bantul, Yogyakarta 55711</p>
+                                <p>🕐 Senin - Minggu: 10.00 - 23.00 WIB</p>
+                                <p>📞 0812-2614-5391</p>
+                            </div>
+                            
+                            <div className="mt-6 pt-4 border-t border-dark-600">
+                                <p className="text-[10px] text-cream-300">© 2026 1/2 Abad Coffee. All rights reserved.</p>
+                            </div>
+                        </footer>
+                    </main>
+                </div>
+            );
+        }
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+</body>
+</html>
