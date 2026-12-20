@@ -1,395 +1,365 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>1/2 Abad Coffee - Menu</title>
-    
+    <title>Menu Digital - Setengah Abad Coffee</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
-    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
-    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
-    
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,700&family=Inter:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
-
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        dark: {
-                            900: '#0a0a0a',
-                            800: '#141414',
-                            700: '#1a1a1a',
-                            600: '#2a2a2a',
-                            500: '#3a3a3a',
-                        },
-                        gold: {
-                            400: '#c9a96e',
-                            500: '#b8956a',
-                            600: '#a07d5a',
-                        },
-                        cream: {
-                            100: '#f5f0e8',
-                            200: '#e8e0d4',
-                            300: '#d4c9b8',
-                        }
-                    },
-                    fontFamily: {
-                        serif: ['Playfair Display', 'serif'],
-                        display: ['Cormorant Garamond', 'serif'],
-                        sans: ['Inter', 'sans-serif'],
-                    }
-                }
-            }
-        }
-    </script>
-
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
     <style>
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: #0a0a0a;
-            color: #f5f0e8;
-        }
-        .font-display { font-family: 'Cormorant Garamond', serif; }
-        .hide-scrollbar::-webkit-scrollbar { display: none; }
-        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-        
-        .menu-row {
-            display: grid;
-            grid-template-columns: 1fr auto;
-            gap: 8px;
-            align-items: center;
-            padding: 12px 0;
-            border-bottom: 1px solid #1a1a1a;
-        }
-        
-        .menu-name-col {
-            display: flex;
-            flex-direction: column;
-            gap: 4px;
-            min-width: 0;
-        }
-        
-        .menu-name-row {
-            display: flex;
-            align-items: baseline;
-            gap: 8px;
-        }
-        
-        .dotted-line {
-            flex: 1;
-            border-bottom: 1px dotted #3a3a3a;
-            min-width: 20px;
-            margin-bottom: 4px;
-        }
-        
-        .price-col {
-            text-align: right;
-            white-space: nowrap;
-            flex-shrink: 0;
-        }
-        
-        .logo-pulse { animation: subtlePulse 4s ease-in-out infinite; }
-        @keyframes subtlePulse {
-            0%, 100% { transform: scale(1); }
-            50% { transform: scale(1.02); }
-        }
+        body { font-family: 'Inter', sans-serif; }
+        h2, h3, .font-serif { font-family: 'Playfair Display', serif; }
+        .fade-in { animation: fadeIn 0.5s ease-out forwards; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .menu-card { transition: transform 0.3s ease, box-shadow 0.3s ease; }
+        .menu-card:hover { transform: translateY(-4px); box-shadow: 0 12px 24px -8px rgba(0,0,0,0.15); }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     </style>
 </head>
-<body class="antialiased">
+<body class="bg-[#FAFAF9] text-black min-h-screen antialiased flex flex-col">
 
-    <div id="root"></div>
+    <!-- ===== HEADER ===== -->
+    <header class="text-center pt-10 pb-6 px-4 border-b border-stone-200 bg-[#FAFAF9] sticky top-0 z-50">
+        <div class="mb-4">
+            <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhEZZdpiSzmaS0Z40qiR3ee_T6Bnmi9-i6IZBF9dJDO9WFC4MTOQdITTt72Gc8UQQcPD5n4VO5TZIIEdubSuubUuyQ-8sb0qAOi1RLO4gIoIpdVhG1HMhRDmdv8z0a1jKKfggiQ_OfBUxKyKvivbUG3iU9OSqliWNovfIMLofMWaApbtcnpABuL8ERar9em/s500/Setengah%20Abad%20Logo%20Timbul%20Background%20Transparan%20HD8K.png"
+                 alt="Logo Setengah Abad Coffee"
+                 class="w-64 mx-auto object-contain drop-shadow-sm">
+        </div>
+        <h2 class="text-lg font-serif text-black tracking-wide">✦ MENU DIGITAL ✦</h2>
+    </header>
 
-    <script type="text/babel">
-        const { useState } = React;
+    <!-- ===== TAB NAVIGATION ===== -->
+    <nav class="sticky top-[150px] z-40 bg-[#FAFAF9] border-b border-stone-200 shadow-sm">
+        <div class="flex justify-center space-x-2 overflow-x-auto no-scrollbar py-3 px-2">
+            <button onclick="openPage('signature', this)" class="tab-btn px-4 py-2 text-sm font-semibold border-b-2 border-black text-black whitespace-nowrap transition-colors">Signature</button>
+            <button onclick="openPage('black', this)" class="tab-btn px-4 py-2 text-sm font-semibold border-b-2 border-transparent text-stone-400 whitespace-nowrap transition-colors">Black Coffee</button>
+            <button onclick="openPage('white', this)" class="tab-btn px-4 py-2 text-sm font-semibold border-b-2 border-transparent text-stone-400 whitespace-nowrap transition-colors">White Coffee</button>
+            <button onclick="openPage('noncoffee', this)" class="tab-btn px-4 py-2 text-sm font-semibold border-b-2 border-transparent text-stone-400 whitespace-nowrap transition-colors">Non-Coffee</button>
+            <button onclick="openPage('snack', this)" class="tab-btn px-4 py-2 text-sm font-semibold border-b-2 border-transparent text-stone-400 whitespace-nowrap transition-colors">Snack</button>
+        </div>
+    </nav>
 
-        const LogoImg = ({ size = 44 }) => (
-            <img 
-                src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi4T3F8ReWBFRFo-upGrnXFoEtHaQ0DAwTWNE8aHBULTj5MMCC8I-8JDQ3xoaH58eKmEs0fXULf6eez29QuzkHsCamr_dbKpMqmw7RbdlKOF1Ooh9M71P3FzxiKoctEyQ4_s0sT-wGSLmLW84kxkSq8swXDhNJY8crnj_0cr73Yxtms6wPgAENsnFWO4sbA/s320/1_2_abad_coffee_hd.png"
-                alt="1/2 Abad Coffee"
-                width={size}
-                height={size}
-                className="rounded-full object-cover bg-white"
-            />
-        );
+    <!-- ===== CONTENT AREA ===== -->
+    <main class="flex-1 max-w-2xl mx-auto w-full px-6 py-8">
 
-        const menuData = [
-            {
-                id: "hemat",
-                number: "01",
-                category: "KOPI HEMAT",
-                subtitle: "Teman harian, harga bersahabat",
-                items: [
-                    { name: "Espresso", price: { single: 12000 } },
-                    { name: "Americano", price: { hot: 15000, iced: 17000 } },
-                    { name: "Kopi Tubruk", price: { single: 13000 } },
-                    { name: "Kopi Susu Abad", price: { hot: 17000, iced: 18000 }, badge: "BEST SELLER" },
-                    { name: "Kopi Susu Pandan", price: { iced: 19000 } },
-                    { name: "Vietnam Drip", price: { hot: 18000, iced: 19000 } }
-                ]
-            },
-            {
-                id: "klasik",
-                number: "02",
-                category: "KOPI KLASIK",
-                subtitle: "Resep timeless, rasa yang familiar",
-                items: [
-                    { name: "Cappuccino", price: { hot: 23000, iced: 25000 } },
-                    { name: "Caffe Latte", price: { hot: 23000, iced: 25000 }, badge: "BEST SELLER" },
-                    { name: "Flat White", price: { hot: 26000, iced: 28000 } },
-                    { name: "Mocha", price: { hot: 25000, iced: 27000 } },
-                    { name: "Caramel Latte", price: { hot: 25000, iced: 27000 } },
-                    { name: "Vanilla Latte", price: { hot: 25000, iced: 27000 } },
-                    { name: "Hazelnut Latte", price: { hot: 26000, iced: 28000 } }
-                ]
-            },
-            {
-                id: "signature",
-                number: "03",
-                category: "KOPI PREMIUM & SIGNATURE",
-                subtitle: "Karakter khas 1/2 Abad",
-                items: [
-                    { name: "Butterscotch Abad", price: { hot: 28000, iced: 30000 }, badge: "SIGNATURE" },
-                    { name: "Salted Caramel Latte", price: { hot: 28000, iced: 30000 } },
-                    { name: "Dirty Latte", price: { iced: 32000 } },
-                    { name: "Palm Sugar Latte", price: { hot: 26000, iced: 28000 } },
-                    { name: "Cinnamon Latte", price: { hot: 28000, iced: 30000 }, badge: "SIGNATURE" },
-                    { name: "Affogato", price: { iced: 32000 } },
-                    { name: "Spanish Latte", price: { hot: 28000, iced: 30000 } }
-                ]
-            },
-            {
-                id: "manual",
-                number: "04",
-                category: "MANUAL BREW",
-                subtitle: "Diseduh perlahan, dinikmati tenang",
-                note: "Pilih Biji: Arabika Jogja / Temanggung / Gayo / Toraja",
-                items: [
-                    { name: "V60 Pour Over", price: { single: 32000 } },
-                    { name: "Aeropress", price: { single: 32000 } },
-                    { name: "French Press", price: { single: 30000 } },
-                    { name: "Cold Brew", price: { single: 32000 } },
-                    { name: "Kopi Tubruk Spesial", price: { single: 25000 } }
-                ]
-            },
-            {
-                id: "nonkopi",
-                number: "05",
-                category: "NON-KOPI",
-                subtitle: "Untuk yang nggak minum kopi",
-                items: [
-                    { name: "Matcha Latte", price: { hot: 25000, iced: 27000 } },
-                    { name: "Chocolate", price: { hot: 23000, iced: 25000 } },
-                    { name: "Red Velvet Latte", price: { hot: 25000, iced: 27000 } },
-                    { name: "Taro Latte", price: { hot: 25000, iced: 27000 } },
-                    { name: "Lychee Tea", price: { iced: 22000 } },
-                    { name: "Lemon Tea", price: { hot: 18000, iced: 20000 } },
-                    { name: "Teh Melati / Teh Tarik", price: { hot: 15000, iced: 17000 } }
-                ]
-            },
-            {
-                id: "makanan",
-                number: "06",
-                category: "MAKANAN & CEMILAN",
-                subtitle: "Pendamping ngopi yang pas",
-                items: [
-                    { name: "Roti Bakar Coklat Keju", price: { single: 20000 } },
-                    { name: "Roti Bakar Abad", price: { single: 23000 }, badge: "BEST SELLER" },
-                    { name: "French Fries", price: { single: 18000 } },
-                    { name: "Cireng Rujak", price: { single: 18000 } },
-                    { name: "Mix Platter", price: { single: 35000 } },
-                    { name: "Croissant Butter", price: { single: 22000 } },
-                    { name: "Banana Cake / Brownies", price: { single: 20000 } },
-                    { name: "Nasi Goreng Abad", price: { single: 28000 }, badge: "BEST SELLER" },
-                    { name: "Rice Bowl Ayam Geprek", price: { single: 28000 } },
-                    { name: "Indomie Goreng / Kuah", price: { single: 18000 } }
-                ]
-            },
-            {
-                id: "paket",
-                number: "07",
-                category: "PAKET HEMAT",
-                subtitle: "Lebih irit, lebih puas",
-                items: [
-                    { name: "Paket Nongkrong", price: { single: 30000 }, badge: "HEMAT", desc: "Kopi Susu Abad + Cireng/Fries" },
-                    { name: "Paket Berdua", price: { single: 50000 }, badge: "HEMAT", desc: "2x Kopi + Roti Bakar" },
-                    { name: "Paket Pagi", price: { single: 35000 }, badge: "HEMAT", desc: "Americano/Latte + Croissant" },
-                    { name: "Paket Belajar", price: { single: 25000 }, badge: "HEMAT", desc: "Americano + Air + Free Refill Teh" }
-                ]
-            }
-        ];
-
-        const formatRupiah = (angka) => {
-            return new Intl.NumberFormat('id-ID', {
-                style: 'currency',
-                currency: 'IDR',
-                minimumFractionDigits: 0
-            }).format(angka).replace('IDR', 'Rp');
-        };
-
-        const PriceDisplay = ({ price }) => {
-            if (price.single) {
-                return (
-                    <span className="font-serif text-base text-cream-100 font-semibold">
-                        {formatRupiah(price.single)}
-                    </span>
-                );
-            }
-            return (
-                <div className="flex items-baseline gap-1.5 justify-end">
-                    {price.hot && (
-                        <span className="text-xs text-cream-300">
-                            HOT <span className="font-serif text-base text-cream-100 font-semibold">{formatRupiah(price.hot)}</span>
-                        </span>
-                    )}
-                    {price.hot && price.iced && (
-                        <span className="text-cream-300 text-xs">/</span>
-                    )}
-                    {price.iced && (
-                        <span className="text-xs text-cream-300">
-                            ICED <span className="font-serif text-base text-cream-100 font-semibold">{formatRupiah(price.iced)}</span>
-                        </span>
-                    )}
+        <!-- HALAMAN 1: SIGNATURE COFFEE -->
+        <div id="signature" class="page-content fade-in space-y-8">
+            <p class="text-center text-sm text-stone-500 italic mb-6">"Tidak semua Teman itu Sahabat, Kecuali Ngopinya di Setengah Abad"</p>
+            <article class="menu-card bg-white rounded-2xl overflow-hidden shadow-sm border border-stone-100">
+                <div class="aspect-[3/4] overflow-hidden bg-stone-100"><img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhZMmB9DjW4grx3EDnJxVhWGP5jePw50I1dsCi1Ty5ekk9tBNYyHhE4488TZk4PRLGf0ax4aY9iCJxgyqbaOTHT3KHenASXz53u-KprVwGQyAA0a09gNtlnRzAMmlSx_zuDviTTW6pQ0Apy2yNNyOKhTK-emCC6o8PduFiBKAxF8FNbVBpn2K5YLNhEaLLa/s800/IMG-20261218-WA0016.jpg" alt="Coffee Beer" loading="lazy" class="w-full h-full object-cover"></div>
+                <div class="p-5">
+                    <h4 class="text-xl font-semibold text-black mb-1">Coffee Beer</h4>
+                    <p class="text-sm text-black leading-relaxed mb-4">Kopi dingin bersoda dengan foam creamy di atasnya, rasanya manis, segar, dan ada sensasi kayak bir tapi tanpa alkohol.</p>
+                    <div class="grid grid-cols-2 gap-3 pt-3 border-t border-stone-100">
+                        <div class="text-center"><span class="block text-[10px] uppercase tracking-widest text-black mb-1">Hot</span><span class="text-stone-300 font-serif text-lg">-</span></div>
+                        <div class="text-center"><span class="block text-[10px] uppercase tracking-widest text-black mb-1">Ice</span><span class="text-black font-serif text-lg font-semibold">25K</span></div>
+                    </div>
                 </div>
-            );
-        };
-
-        function App() {
-            return (
-                <div className="min-h-screen bg-dark-900">
-                    {/* Header */}
-                    <header className="bg-dark-900 border-b border-dark-600 sticky top-0 z-50">
-                        <div className="max-w-3xl mx-auto px-4 py-3 flex items-center gap-3">
-                            <LogoImg size={44} />
-                            <div>
-                                <h1 className="font-serif text-lg font-bold text-cream-100">1/2 Abad Coffee</h1>
-                                <p className="text-[10px] text-gold-400 tracking-widest">YOGYAKARTA • MENU & MODAL</p>
-                            </div>
-                        </div>
-                    </header>
-
-                    <main className="max-w-3xl mx-auto px-4 py-6">
-                        {/* Hero Section */}
-                        <div className="text-center mb-8 pb-6 border-b border-dark-600">
-                            <p className="text-[10px] tracking-[0.4em] text-gold-400 mb-4 uppercase">Sejak Setengah Abad Rasa</p>
-                            <h2 className="font-serif text-4xl md:text-5xl font-bold text-cream-100 mb-1">
-                                1/2 Abad <span className="font-display italic text-gold-400">Coffee</span>
-                            </h2>
-                            <div className="flex items-center justify-center gap-3 my-4">
-                                <div className="w-12 h-[1px] bg-gold-400"></div>
-                                <p className="text-lg tracking-[0.5em] text-cream-200">MENU</p>
-                                <div className="w-12 h-[1px] bg-gold-400"></div>
-                            </div>
-                            <p className="text-cream-300 text-sm max-w-md mx-auto leading-relaxed">
-                                Kopi yang jujur, suasana yang hangat. Diseduh dengan tenang, disajikan dengan cerita.
-                            </p>
-                        </div>
-
-                        {/* Legend */}
-                        <div className="flex flex-wrap justify-center gap-2 mb-8">
-                            <div className="px-4 py-1.5 rounded-full border border-gold-400 text-[11px] text-cream-100">
-                                ★ BEST SELLER = PALING DIPESAN
-                            </div>
-                            <div className="px-4 py-1.5 rounded-full border border-gold-400 text-[11px] text-cream-100">
-                                ◆ SIGNATURE = KHAS 1/2 ABAD
-                            </div>
-                            <div className="px-4 py-1.5 rounded-full border border-gold-400 text-[11px] text-cream-100">
-                                HARGA DALAM RUPIAH
-                            </div>
-                        </div>
-
-                        {/* Menu Sections */}
-                        <div className="space-y-10">
-                            {menuData.map((section) => (
-                                <section key={section.id} id={section.id}>
-                                    {/* Section Header */}
-                                    <div className="mb-5">
-                                        <div className="flex items-baseline gap-3 mb-1">
-                                            <span className="font-display italic text-4xl text-gold-400 font-bold">
-                                                {section.number}
-                                            </span>
-                                            <h3 className="font-serif text-2xl md:text-3xl font-bold text-cream-100 leading-tight">
-                                                {section.category}
-                                            </h3>
-                                        </div>
-                                        <p className="text-cream-300 text-sm ml-16">{section.subtitle}</p>
-                                        <div className="w-full h-[1px] bg-dark-600 mt-3"></div>
-                                    </div>
-
-                                    {section.note && (
-                                        <div className="mb-4 ml-16 text-xs text-gold-400 italic">
-                                            {section.note}
-                                        </div>
-                                    )}
-
-                                    {/* Menu Items - Grid Layout */}
-                                    <div className="space-y-0">
-                                        {section.items.map((item, idx) => (
-                                            <div key={idx} className="menu-row">
-                                                {/* Left: Name + Badge */}
-                                                <div className="menu-name-col">
-                                                    <div className="menu-name-row">
-                                                        <span className="font-serif text-base text-cream-100 font-medium">
-                                                            {item.name}
-                                                        </span>
-                                                    </div>
-                                                    {item.badge && (
-                                                        <div>
-                                                            <span className={`inline-block text-[9px] font-bold px-2.5 py-0.5 rounded-full tracking-wider ${
-                                                                item.badge === 'BEST SELLER' 
-                                                                    ? 'bg-gold-400 text-dark-900' 
-                                                                    : item.badge === 'SIGNATURE'
-                                                                    ? 'bg-dark-600 text-cream-100 border border-cream-300'
-                                                                    : 'bg-dark-600 text-gold-400 border border-gold-400'
-                                                            }`}>
-                                                                {item.badge}
-                                                            </span>
-                                                        </div>
-                                                    )}
-                                                    {item.desc && (
-                                                        <p className="text-[11px] text-cream-300 italic">{item.desc}</p>
-                                                    )}
-                                                </div>
-                                                
-                                                {/* Right: Price (aligned) */}
-                                                <div className="price-col">
-                                                    <PriceDisplay price={item.price} />
-                                                </div>
-                                            </div>
-                                        ))}
-                                    </div>
-                                </section>
-                            ))}
-                        </div>
-
-                        {/* Footer */}
-                        <footer className="mt-16 pt-8 border-t border-dark-600 text-center">
-                            <div className="mb-6">
-                                <p className="text-[10px] tracking-[0.3em] text-gold-400 uppercase mb-1">Est. Yogyakarta</p>
-                                <h4 className="font-serif text-xl text-cream-100 mb-1">1/2 Abad Coffee & Space</h4>
-                                <p className="text-xs italic text-cream-300">Where Timeless Meets Modern</p>
-                            </div>
-                            
-                            <div className="space-y-2 text-xs text-cream-300">
-                                <p>📍 Jl. Panjaitan, Badegan, Melikan, Kec. Bantul, Yogyakarta 55711</p>
-                                <p>🕐 Senin - Minggu: 10.00 - 23.00 WIB</p>
-                                <p>📞 0812-2614-5391</p>
-                            </div>
-                            
-                            <div className="mt-6 pt-4 border-t border-dark-600">
-                                <p className="text-[10px] text-cream-300">© 2026 1/2 Abad Coffee. All rights reserved.</p>
-                            </div>
-                        </footer>
-                    </main>
+            </article>
+            <article class="menu-card bg-white rounded-2xl overflow-hidden shadow-sm border border-stone-100">
+                <div class="aspect-[3/4] overflow-hidden bg-stone-100"><img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhZkSy7Xv3StSm45s8_F70rr2WfE_boAVTW4s-9e1ME8woK5cWWUPOh9-PcagKFI8NnyoGgaVMyvmlo6a1_YEBs4NdB7l_jXFZ2y06nJ-59W0_063SvUSrpz3tg1oLGtp7hoUV9FOpxrvrw5XLfIiKEzU6AZu1ziKMFRq5uNqGWv56lAcGvO7GQFsFi0aqm/s800/IMG-20261218-WA0019.jpg" alt="Alpenliebe" loading="lazy" class="w-full h-full object-cover"></div>
+                <div class="p-5">
+                    <h4 class="text-xl font-semibold text-black mb-1">Alpenliebe</h4>
+                    <p class="text-sm text-black leading-relaxed mb-4">Es kopi susu creamy dengan rasa karamel susu kayak permen Alpenliebe, manisnya lembut dan nagih.</p>
+                    <div class="grid grid-cols-2 gap-3 pt-3 border-t border-stone-100">
+                        <div class="text-center"><span class="block text-[10px] uppercase tracking-widest text-black mb-1">Hot</span><span class="text-stone-300 font-serif text-lg">-</span></div>
+                        <div class="text-center"><span class="block text-[10px] uppercase tracking-widest text-black mb-1">Ice</span><span class="text-black font-serif text-lg font-semibold">25K</span></div>
+                    </div>
                 </div>
-            );
+            </article>
+        </div>
+
+        <!-- HALAMAN 2: BLACK COFFEE -->
+        <div id="black" class="page-content hidden fade-in space-y-8">
+            <article class="menu-card bg-white rounded-2xl overflow-hidden shadow-sm border border-stone-100">
+                <div class="aspect-[3/4] overflow-hidden bg-stone-100"><img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEijiKG5fdcEJf8QPTg8Diqrqbgp0KdCXtkaV2-tPSyT-TZ39u6n1_1mRJa2VSdXwJ1aA_FH_GyTIX9lncJN7QvCFkajpj1ETFlPyJ3wNo1AChNMq3Y-UMxNs2P_9fQohgp9xPkIOXpl56zrjEpdLm2B0upEbApIFa-iIq0BLTj1nPJOXkK5dUMVRtovKNGw/s800/IMG-20261218-WA0027.jpg" alt="V60" loading="lazy" class="w-full h-full object-cover"></div>
+                <div class="p-5">
+                    <h4 class="text-xl font-semibold text-black mb-1">V60</h4>
+                    <p class="text-sm text-black leading-relaxed mb-4">Kopi manual brew yang diseduh perlahan, rasanya clean, ringan, dan karakter asli biji kopinya lebih keluar.</p>
+                    <div class="grid grid-cols-2 gap-3 pt-3 border-t border-stone-100">
+                        <div class="text-center"><span class="block text-[10px] uppercase tracking-widest text-black mb-1">Hot</span><span class="text-black font-serif text-lg font-semibold">25K</span></div>
+                        <div class="text-center"><span class="block text-[10px] uppercase tracking-widest text-black mb-1">Ice</span><span class="text-black font-serif text-lg font-semibold">27K</span></div>
+                    </div>
+                </div>
+            </article>
+            <article class="menu-card bg-white rounded-2xl overflow-hidden shadow-sm border border-stone-100">
+                <div class="grid grid-cols-2 gap-1.5 aspect-[3/2] bg-stone-100">
+                    <div class="overflow-hidden"><img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEipF1mDssG7645hUz1qpSSi7bnrkj6GXeHfSgpTbz9b89d9pGtObBw7ZmE2eorcUU2RWRcRsYI5xOG0O63bnXNdkbRNeqInDZt8yb6RXtsRSOG9iYAsmbpLvB8IjxIF1bGn7CzxHKU91wVBxHAWTal8-J1z3nYu5546jCF_Bt3j758zJmcSlKhwOP_IkTUP/s800/IMG-20261218-WA0025.jpg" alt="Melikacano Hot" loading="lazy" class="w-full h-full object-cover"></div>
+                    <div class="overflow-hidden"><img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEisCxxkam1Pd8rbR_KH24Gps7jr9l8AzoFLccM6QySX9oPyIc8HbK3ZB2ZPZJQqSvWfKnqDRmqPnyDV5A8YKYNWkDN6WX9nIP3shkcwYPnpV4GX6ZuK24yVo_evld9quq366F4FDCjEo6vlLYZvhA_m08Zoxd5Ho_5i52uMEK6V7FQU1-0wqEkvLZw9GmsK/s800/IMG-20261218-WA0034.jpg" alt="Melikacano Ice" loading="lazy" class="w-full h-full object-cover"></div>
+                </div>
+                <div class="p-5">
+                    <h4 class="text-xl font-semibold text-black mb-1">Melikacano</h4>
+                    <p class="text-sm text-black leading-relaxed mb-4">Black coffee versi ringan dan segar, pahitnya tipis jadi enak diminum santai.</p>
+                    <div class="grid grid-cols-2 gap-3 pt-3 border-t border-stone-100">
+                        <div class="text-center"><span class="block text-[10px] uppercase tracking-widest text-black mb-1">Hot</span><span class="text-black font-serif text-lg font-semibold">15K</span></div>
+                        <div class="text-center"><span class="block text-[10px] uppercase tracking-widest text-black mb-1">Ice</span><span class="text-black font-serif text-lg font-semibold">18K</span></div>
+                    </div>
+                </div>
+            </article>
+            <article class="menu-card bg-white rounded-2xl overflow-hidden shadow-sm border border-stone-100">
+                <div class="aspect-[3/4] overflow-hidden bg-stone-100"><img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgFypEaTyBizQrO291xBAWLFswMKab2mx_X6hLK_K_K_v-yZpl_jxdi0ICChxkUHfwWnUlLKv_yecOBCJG8RLci1LR-j6HRkDH9FRhPC_WdduHZ3JCMKImMusamIGhZ-4gS4QsYnmbluISXtEerGDmEKuAksIVIQE_rdf0EW0DB_4lEPQvTcLssdf4Eqfjq/s800/IMG-20261218-WA0031.jpg" alt="Long Black" loading="lazy" class="w-full h-full object-cover"></div>
+                <div class="p-5">
+                    <h4 class="text-xl font-semibold text-black mb-1">Long Black</h4>
+                    <p class="text-sm text-black leading-relaxed mb-4">Double shot espresso disiram air panas, rasanya bold, pahitnya tegas, dan aromanya kuat.</p>
+                    <div class="grid grid-cols-2 gap-3 pt-3 border-t border-stone-100">
+                        <div class="text-center"><span class="block text-[10px] uppercase tracking-widest text-black mb-1">Hot</span><span class="text-black font-serif text-lg font-semibold">15K</span></div>
+                        <div class="text-center"><span class="block text-[10px] uppercase tracking-widest text-black mb-1">Ice</span><span class="text-black font-serif text-lg font-semibold">18K</span></div>
+                    </div>
+                </div>
+            </article>
+            <article class="menu-card bg-white rounded-2xl overflow-hidden shadow-sm border border-stone-100">
+                <div class="aspect-[3/4] overflow-hidden bg-stone-100"><img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhlF8eo_bOL7idDC1j2VJ52sNzfZDZPH_TVofQotopEkQIkBw9hTMkVZz2v3dXBvSgGNKZ5DLA-pO5nWKBUKHGIRh4FGl9QzfFHdq1ZvREX1-WgOG_5HRwFad35dZkNY1k1jzPIeOPziy9Dev11MOTysSaeDhLmfZpAnrkrvcEHAWFuFYmhcswHXZ_qz7Sa/s800/IMG-20261218-WA0021.jpg" alt="Kopi Tubruk" loading="lazy" class="w-full h-full object-cover"></div>
+                <div class="p-5">
+                    <h4 class="text-xl font-semibold text-black mb-1">Kopi Tubruk</h4>
+                    <p class="text-sm text-black leading-relaxed mb-4">Kopi tradisional diseduh langsung pakai air panas, pekat, pahit mantap, khas warung kopi.</p>
+                    <div class="grid grid-cols-2 gap-3 pt-3 border-t border-stone-100">
+                        <div class="text-center"><span class="block text-[10px] uppercase tracking-widest text-black mb-1">Hot</span><span class="text-black font-serif text-lg font-semibold">10K</span></div>
+                        <div class="text-center"><span class="block text-[10px] uppercase tracking-widest text-black mb-1">Ice</span><span class="text-stone-300 font-serif text-lg">-</span></div>
+                    </div>
+                </div>
+            </article>
+        </div>
+
+        <!-- HALAMAN 3: WHITE COFFEE -->
+        <div id="white" class="page-content hidden fade-in space-y-8">
+            <article class="menu-card bg-white rounded-2xl overflow-hidden shadow-sm border border-stone-100">
+                <div class="aspect-[3/4] overflow-hidden bg-stone-100"><img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi9ug0sJ9kTYUK2KFd7ynV1uWyGTBJlb9WbL7j8aFBQaz4a9wYozh3p1GbZ_7fVltfxMEoufhW5CaPPmCzwDBwdO_9HFdDvYLB--XbDuQynybJlQAjPro7M9dSZVDado_z28tV2UKowmFRHRVL43-ouZTTZGLI2YZtwODtjLo00L3lD4Qg9j28hcCho8eL_/s800/IMG-20261218-WA0038.jpg" alt="Butterscotch" loading="lazy" class="w-full h-full object-cover"></div>
+                <div class="p-5">
+                    <h4 class="text-xl font-semibold text-black mb-1">Butterscotch</h4>
+                    <p class="text-sm text-black leading-relaxed mb-4">Es kopi susu dengan saus butterscotch, manis karamel mentega yang creamy banget.</p>
+                    <div class="grid grid-cols-2 gap-3 pt-3 border-t border-stone-100">
+                        <div class="text-center"><span class="block text-[10px] uppercase tracking-widest text-black mb-1">Hot</span><span class="text-stone-300 font-serif text-lg">-</span></div>
+                        <div class="text-center"><span class="block text-[10px] uppercase tracking-widest text-black mb-1">Ice</span><span class="text-black font-serif text-lg font-semibold">25K</span></div>
+                    </div>
+                </div>
+            </article>
+            <article class="menu-card bg-white rounded-2xl overflow-hidden shadow-sm border border-stone-100">
+                <div class="aspect-[3/4] overflow-hidden bg-stone-100"><img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhj41zNW8Bkil2RAyHfIyU0ppp9IEwNogxcGSGIcMznpD3AMtk6dbw_-YwIond49EN0vRxCisairWYOxNIIAKcgL1EFFvBk4ID2s0l1eu1XfAB_z4CAJ5WMjY6-enZ_KWQigfBfDh2teuZEOWrZD1HnUw9njK2sbmRWLmCwxjGkBHCW38EoS4OPu6Dk7QFF/s800/IMG-20261218-WA0026.jpg" alt="Caramel Macchiato" loading="lazy" class="w-full h-full object-cover"></div>
+                <div class="p-5">
+                    <h4 class="text-xl font-semibold text-black mb-1">Caramel Macchiato</h4>
+                    <p class="text-sm text-black leading-relaxed mb-4">Es kopi susu berlapis dengan saus karamel, manis di awal, kopinya tetap terasa di akhir.</p>
+                    <div class="grid grid-cols-2 gap-3 pt-3 border-t border-stone-100">
+                        <div class="text-center"><span class="block text-[10px] uppercase tracking-widest text-black mb-1">Hot</span><span class="text-stone-300 font-serif text-lg">-</span></div>
+                        <div class="text-center"><span class="block text-[10px] uppercase tracking-widest text-black mb-1">Ice</span><span class="text-black font-serif text-lg font-semibold">25K</span></div>
+                    </div>
+                </div>
+            </article>
+            <article class="menu-card bg-white rounded-2xl overflow-hidden shadow-sm border border-stone-100">
+                <div class="aspect-[3/4] overflow-hidden bg-stone-100"><img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEj4Hl5L9P3jDS2brdM3YkoyPllF2DGlTVRlRUnMNkr58uYDba8KrlTecEhKZWz66cYkESS7ymMBZiuDFhR-m13Q1wqkhRrUhGAWyrBQHs8MtB1qu_KCyCXTSh4MOSoaRxrxUt7u5yDNvTqssni-fAdJ5FankIPqC0WK_1oOSimlYeCAOwtqFdoDOayU8YNz/s800/IMG-20261218-WA0013.jpg" alt="Coffee Latte" loading="lazy" class="w-full h-full object-cover"></div>
+                <div class="p-5">
+                    <h4 class="text-xl font-semibold text-black mb-1">Coffee Latte</h4>
+                    <p class="text-sm text-black leading-relaxed mb-4">Espresso + susu steamed, rasanya lembut, creamy, pahit kopinya paling kalem.</p>
+                    <div class="grid grid-cols-2 gap-3 pt-3 border-t border-stone-100">
+                        <div class="text-center"><span class="block text-[10px] uppercase tracking-widest text-black mb-1">Hot</span><span class="text-black font-serif text-lg font-semibold">18K</span></div>
+                        <div class="text-center"><span class="block text-[10px] uppercase tracking-widest text-black mb-1">Ice</span><span class="text-black font-serif text-lg font-semibold">20K</span></div>
+                    </div>
+                </div>
+            </article>
+            <article class="menu-card bg-white rounded-2xl overflow-hidden shadow-sm border border-stone-100">
+                <div class="grid grid-cols-2 gap-1.5 aspect-[3/2] bg-stone-100">
+                    <div class="overflow-hidden"><img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhWQM3fqHk-5kK7pbqxYtoNCH4U7qqku6hLcmQTR3TTcs73A1m4p6x2EFg80TgxEQqPrW3JBBQLeDqaowd3INWJwCSwS388-GIBtcNDxhRu2ksp0V_e4UTypEwPiLGWta4XE7KsU2Px9iiFwXu9Sua7NDHia5q79RQEaoiVGOtbS52GjBUqyGA4aP0Kff61/s800/IMG-20261218-WA0023.jpg" alt="Coffee Mocha 1" loading="lazy" class="w-full h-full object-cover"></div>
+                    <div class="overflow-hidden"><img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgL512y7YyyRjUrTpwiz8YkWihHH5QTAQo4Ji0VI8SiDvfskMl4LOkkeC2Epug2LKTvMb-kRjYktWdXlo6TWG1JyP8fG0IROry3f8Bb322seD3b97EOLqjalNZFVvoXUNuNDXqav44tVgEMNCPnpMdKk7IvaByN8tfhsJNyVrBUo0M8I0YrGeY-ysf481q4/s800/IMG-20261218-WA0036.jpg" alt="Coffee Mocha 2" loading="lazy" class="w-full h-full object-cover"></div>
+                </div>
+                <div class="p-5">
+                    <h4 class="text-xl font-semibold text-black mb-1">Coffee Mocha</h4>
+                    <p class="text-sm text-black leading-relaxed mb-4">Perpaduan kopi, cokelat, dan susu. Manis cokelatnya dapet, kopinya juga dapet.</p>
+                    <div class="grid grid-cols-2 gap-3 pt-3 border-t border-stone-100">
+                        <div class="text-center"><span class="block text-[10px] uppercase tracking-widest text-black mb-1">Hot</span><span class="text-black font-serif text-lg font-semibold">18K</span></div>
+                        <div class="text-center"><span class="block text-[10px] uppercase tracking-widest text-black mb-1">Ice</span><span class="text-black font-serif text-lg font-semibold">23K</span></div>
+                    </div>
+                </div>
+            </article>
+            <article class="menu-card bg-white rounded-2xl overflow-hidden shadow-sm border border-stone-100">
+                <div class="aspect-[3/4] overflow-hidden bg-stone-100"><img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEh2P_y2xUcQiX9T3qi81VBdqkmY_w0SW6Ww18uuN0Ye2inpvuE571zGu5D6X1ovnurkytsMoo3BhDytzxqRQ8Hkp4xmuA8dcF8M1l7TgGDwh0iVGEeq1ot-BYTETuqol00gQC3uoveTiUzlbYxkayBlRKblQtimOHoUEdy9AWlwbo9n3bwOkJQlnRX2yYTg/s800/IMG-20261218-WA0039.jpg" alt="Cappuccino" loading="lazy" class="w-full h-full object-cover"></div>
+                <div class="p-5">
+                    <h4 class="text-xl font-semibold text-black mb-1">Cappuccino</h4>
+                    <p class="text-sm text-black leading-relaxed mb-4">Espresso, susu, dan foam tebal di atasnya, teksturnya ringan tapi rasa kopinya lebih nendang dari latte.</p>
+                    <div class="grid grid-cols-2 gap-3 pt-3 border-t border-stone-100">
+                        <div class="text-center"><span class="block text-[10px] uppercase tracking-widest text-black mb-1">Hot</span><span class="text-black font-serif text-lg font-semibold">15K</span></div>
+                        <div class="text-center"><span class="block text-[10px] uppercase tracking-widest text-black mb-1">Ice</span><span class="text-stone-300 font-serif text-lg">-</span></div>
+                    </div>
+                </div>
+            </article>
+        </div>
+
+        <!-- HALAMAN 4: NON-COFFEE -->
+        <div id="noncoffee" class="page-content hidden fade-in space-y-8">
+            <article class="menu-card bg-white rounded-2xl overflow-hidden shadow-sm border border-stone-100">
+                <div class="grid grid-cols-2 gap-1.5 aspect-[3/2] bg-stone-100">
+                    <div class="overflow-hidden"><img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgjPUW9v5Aj8zJLekdh0XgGfz9aleX-iezmpE8mdV_1NOwSOyWOPtHW2lj9VJ9KU03s1M6nVG_5vgAjE2akcPLzfk72Xof9sawGO63FmAjvxrg7qgdTbOHt8qDokoXu7iKoCvbrRZsUL85lPwoa8AbqT5T4ZnvYVSBgd-BGaTYPxh6DuV06NhcmhAOH0ku1/s800/IMG-20261218-WA0024.jpg" alt="Matcha Hot" loading="lazy" class="w-full h-full object-cover"></div>
+                    <div class="overflow-hidden"><img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjLMoAN0wRiVmAc8DHc7Nan8axAYsmt9JbvjVxLmbyEovV1ZXBXgb27Dg5UEkNQ51JOwPfrrv1PkP3gf3mxpLG7qf50A3GcQibSzPeUezLusgLWp6Z92CUl8TEHc0-_Puf9HfZ6o3quTQZKb7HIbufUWxBgNf98vNGzBIGEigX5G4BixUcUcQPnsfxzi0PY/s800/IMG-20261218-WA0017.jpg" alt="Matcha Ice" loading="lazy" class="w-full h-full object-cover"></div>
+                </div>
+                <div class="p-5">
+                    <h4 class="text-xl font-semibold text-black mb-1">Matcha</h4>
+                    <p class="text-sm text-black leading-relaxed mb-4">Teh hijau Jepang yang creamy dan earthy, ada rasa manis lembut dan pahit tipis khas matcha. Segar tapi tetap menenangkan.</p>
+                    <div class="grid grid-cols-2 gap-3 pt-3 border-t border-stone-100">
+                        <div class="text-center"><span class="block text-[10px] uppercase tracking-widest text-black mb-1">Hot</span><span class="text-black font-serif text-lg font-semibold">20K</span></div>
+                        <div class="text-center"><span class="block text-[10px] uppercase tracking-widest text-black mb-1">Ice</span><span class="text-black font-serif text-lg font-semibold">22K</span></div>
+                    </div>
+                </div>
+            </article>
+            <article class="menu-card bg-white rounded-2xl overflow-hidden shadow-sm border border-stone-100">
+                <div class="grid grid-cols-2 gap-1.5 aspect-[3/2] bg-stone-100">
+                    <div class="overflow-hidden"><img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhMTqpxzcabs4EfgJACU8eEwAxB5asWdVwiigkGPqjt37XpCIXree_7udi-AcOE9suoaxlSYGnb-Ym1lDxWNpGbuzdMNvgGSiqT-RJWmEYGVAJwWVTsSnopLykp4BzAnjHhIJyYfu9OwBDPSJBhpyvv4tavOYR_dS7PIwtwd4iki89jcXW8keFnjtmpHbtn/s800/IMG-20261218-WA0033.jpg" alt="Chocolate Hot" loading="lazy" class="w-full h-full object-cover"></div>
+                    <div class="overflow-hidden"><img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjCBdig9u5hxRDXJb3JUVPf7WoAP80Zgtql4so4098nH1wY4xR33TFQmzSxUB4bMFmBVGKByhj97_k7jeMiYmsJbVWhUnXVeEC79HpV70ErIaBA_LfeQwkuR5YbA92FVhsp1MYgU396ZRqJ5ksVPGjm8Z4Kj96BxZpcNTlNjFCednO8drjt-jkMvOHu5pL9/s800/IMG-20261218-WA0020.jpg" alt="Chocolate Ice" loading="lazy" class="w-full h-full object-cover"></div>
+                </div>
+                <div class="p-5">
+                    <h4 class="text-xl font-semibold text-black mb-1">Chocolate</h4>
+                    <p class="text-sm text-black leading-relaxed mb-4">Cokelat creamy yang manis dan pekat, teksturnya lembut. Cocok buat yang pengen minuman manis tanpa kopi.</p>
+                    <div class="grid grid-cols-2 gap-3 pt-3 border-t border-stone-100">
+                        <div class="text-center"><span class="block text-[10px] uppercase tracking-widest text-black mb-1">Hot</span><span class="text-black font-serif text-lg font-semibold">18K</span></div>
+                        <div class="text-center"><span class="block text-[10px] uppercase tracking-widest text-black mb-1">Ice</span><span class="text-black font-serif text-lg font-semibold">20K</span></div>
+                    </div>
+                </div>
+            </article>
+            <article class="menu-card bg-white rounded-2xl overflow-hidden shadow-sm border border-stone-100">
+                <div class="aspect-[3/4] overflow-hidden bg-stone-100"><img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjhimotlMSQoBzn7Dr8UsSrZG3MFN6fbbGBb60T0WqV0_LqUMHRAlRhjXklgMvIdFUemHwFBG94p0LZ6EUTUF58ADNnRVjdQh52EcpQajiE4N0yK9_oR6p9xPhXYl4qUfHSxtlRvfg5wnvKYDHJ_kjh0CjgFSG51linHaMdjrH-BAzz-BLR7biHdKfWUUnA/s800/IMG-20261218-WA0032.jpg" alt="Thai Tea" loading="lazy" class="w-full h-full object-cover"></div>
+                <div class="p-5">
+                    <h4 class="text-xl font-semibold text-black mb-1">Thai Tea</h4>
+                    <p class="text-sm text-black leading-relaxed mb-4">Teh Thailand dengan susu, warnanya oranye khas, rasanya manis creamy dan ada aroma rempah lembut.</p>
+                    <div class="grid grid-cols-2 gap-3 pt-3 border-t border-stone-100">
+                        <div class="text-center"><span class="block text-[10px] uppercase tracking-widest text-black mb-1">Hot</span><span class="text-black font-serif text-lg font-semibold">10K</span></div>
+                        <div class="text-center"><span class="block text-[10px] uppercase tracking-widest text-black mb-1">Ice</span><span class="text-black font-serif text-lg font-semibold">12K</span></div>
+                    </div>
+                </div>
+            </article>
+            <article class="menu-card bg-white rounded-2xl overflow-hidden shadow-sm border border-stone-100">
+                <div class="aspect-[3/4] overflow-hidden bg-stone-100"><img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiGBoF27JZvSJAcsSYxzL7tE0rhYIdQPRgB7Wqjzl3dVw1Pmi5vXbeBEWQhfIPxYAuKOM9i4bx3oVOflfYkc8bQ9B1LjxZhcMWF5TUtlXKXI6UB-Vpb9H4Hlfn1EWzj--d2Y_M_nx6TyixsCnCLENkYhq57iAVV3oZo57q2l8bRgIGniCu5I4Vp9iI-W1KQ/s800/IMG-20261218-WA0028.jpg" alt="Lemon Tea" loading="lazy" class="w-full h-full object-cover"></div>
+                <div class="p-5">
+                    <h4 class="text-xl font-semibold text-black mb-1">Lemon Tea</h4>
+                    <p class="text-sm text-black leading-relaxed mb-4">Teh segar dengan perasan lemon, rasanya manis asam dan nyegerin banget. Paling enak diminum dingin.</p>
+                    <div class="grid grid-cols-2 gap-3 pt-3 border-t border-stone-100">
+                        <div class="text-center"><span class="block text-[10px] uppercase tracking-widest text-black mb-1">Hot</span><span class="text-stone-300 font-serif text-lg">-</span></div>
+                        <div class="text-center"><span class="block text-[10px] uppercase tracking-widest text-black mb-1">Ice</span><span class="text-black font-serif text-lg font-semibold">14K</span></div>
+                    </div>
+                </div>
+            </article>
+            <article class="menu-card bg-white rounded-2xl overflow-hidden shadow-sm border border-stone-100">
+                <div class="aspect-[3/4] overflow-hidden bg-stone-100"><img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgDTqv9AX3edL4XerC8z9q0OG_OcbBnfdLWSs5icpLFTGPkYy0Qqw_6wxrmzHiYc1j6BRs9imd3YqIFchA10NKg5m_lX-xS4VNICSKoaPNo4ZGuiDfEY46A_ieqp2glE6uFbYptooLUKWCnaKsWJxRg_NYwSP8tzw4fBx5BdYLY_-gg-MhUkSI-deFf7y74/s800/IMG-20261218-WA0015.jpg" alt="Lychee Tea" loading="lazy" class="w-full h-full object-cover"></div>
+                <div class="p-5">
+                    <h4 class="text-xl font-semibold text-black mb-1">Lychee Tea</h4>
+                    <p class="text-sm text-black leading-relaxed mb-4">Teh dengan rasa leci yang manis wangi dan segar, ada sensasi fruity-nya. Ringan dan nggak bikin enek.</p>
+                    <div class="grid grid-cols-2 gap-3 pt-3 border-t border-stone-100">
+                        <div class="text-center"><span class="block text-[10px] uppercase tracking-widest text-black mb-1">Hot</span><span class="text-stone-300 font-serif text-lg">-</span></div>
+                        <div class="text-center"><span class="block text-[10px] uppercase tracking-widest text-black mb-1">Ice</span><span class="text-black font-serif text-lg font-semibold">17K</span></div>
+                    </div>
+                </div>
+            </article>
+            <article class="menu-card bg-white rounded-2xl overflow-hidden shadow-sm border border-stone-100">
+                <div class="aspect-[3/4] overflow-hidden bg-stone-100"><img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEg3DcutqQ9MUMlMrTKq_h3TbHvymI4lIUTyieplF3HTryBGqUhaYESruo_96cWHBoVqbz3NUv8bpryQrQONla_X0cgRNvoF5Yvoczty0oLXQRuD0OkwvkOjrDlTbAit-l_4wSVW3JvimOJxO42QwKCddOk7d1Fe_JbNgLfndJ19ySoYoG-nBXPTdqF4UNex/s800/IMG-20261218-WA0022.jpg" alt="Orange" loading="lazy" class="w-full h-full object-cover"></div>
+                <div class="p-5">
+                    <h4 class="text-xl font-semibold text-black mb-1">Orange</h4>
+                    <p class="text-sm text-black leading-relaxed mb-4">Jeruk peras segar, manis asam alami. Simpel, murah, dan paling nyegerin buat pelepas dahaga.</p>
+                    <div class="grid grid-cols-2 gap-3 pt-3 border-t border-stone-100">
+                        <div class="text-center"><span class="block text-[10px] uppercase tracking-widest text-black mb-1">Hot</span><span class="text-black font-serif text-lg font-semibold">6K</span></div>
+                        <div class="text-center"><span class="block text-[10px] uppercase tracking-widest text-black mb-1">Ice</span><span class="text-black font-serif text-lg font-semibold">8K</span></div>
+                    </div>
+                </div>
+            </article>
+        </div>
+
+        <!-- HALAMAN 5: SNACK & ADD-ON -->
+        <div id="snack" class="page-content hidden fade-in">
+            <h3 class="text-xl font-serif text-black border-b border-stone-200 pb-3 mb-8 text-center tracking-wide">Snack</h3>
+            <div class="space-y-8 mb-16">
+                <article class="menu-card bg-white rounded-2xl overflow-hidden shadow-sm border border-stone-100">
+                    <div class="aspect-[3/4] overflow-hidden bg-stone-100"><img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhKX5HRizihnkR1mLyZ2qDlYqP9jPu8RxgqOEnn0CiuR7kDDjMfSkAD_hheIzdBnlBc7SjC5QJXx1BucnBiO8S1JaD_tHOZNIwa2tZ3Zr2RgNGnDd27B3-dzYi5oeMSjQ34FBGNxRhcWtZgczdy3DFM_VsNNcORbRqsO_wurvv1rjHEKRIoJug_8ZpmR96m/s800/IMG-20261218-WA0018.jpg" alt="Burger Deluxe" loading="lazy" class="w-full h-full object-cover"></div>
+                    <div class="p-5">
+                        <h4 class="text-xl font-semibold text-black mb-1">Burger Deluxe</h4>
+                        <p class="text-sm text-black leading-relaxed mb-4">Burger premium dengan patty daging, keju, sayuran segar, dan saus spesial. Paling lengkap dan paling mengenyangkan.</p>
+                        <div class="text-center pt-3 border-t border-stone-100"><span class="text-black font-serif text-lg font-semibold">30K</span></div>
+                    </div>
+                </article>
+                <article class="menu-card bg-white rounded-2xl overflow-hidden shadow-sm border border-stone-100">
+                    <div class="aspect-[3/4] overflow-hidden bg-stone-100"><img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEh_xbsUW1VJfjJxxhc029h2LDshomwqLc-6tbKbHyxxUb600THxdmJtAxwj2dkKJr9qGsUnUdbPSc2J5L6aW_HkvtGWh8xiiXdHwaEEdA0QQy5Qb91cs8yjh8WsbeuGfPOvl4EWNxmvPUnXR9flOrvoaqSN_LU_0_Xunfh2T-9XosGKhcwCVXKM267pZiXG/s800/IMG-20261218-WA0029.jpg" alt="Cheeseburger with French Fries" loading="lazy" class="w-full h-full object-cover"></div>
+                    <div class="p-5">
+                        <h4 class="text-xl font-semibold text-black mb-1">Cheeseburger with French Fries</h4>
+                        <p class="text-sm text-black leading-relaxed mb-4">Burger keju klasik disajikan bareng kentang goreng renyah. Paket kenyang yang aman buat semua selera.</p>
+                        <div class="text-center pt-3 border-t border-stone-100"><span class="text-black font-serif text-lg font-semibold">27K</span></div>
+                    </div>
+                </article>
+                <article class="menu-card bg-white rounded-2xl overflow-hidden shadow-sm border border-stone-100">
+                    <div class="aspect-[3/4] overflow-hidden bg-stone-100"><img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEg1ONad_oM3dML9Cvz5UM-bwyACq8lwlbioqidQcMA29P1bbk2wOQH2GoyeYuC0aVTEVmYsrnJgo03oCzZc_ADCIm0d486NLKNW5XbGZ9XGBr7ahgQSnH2HHm_OlP7dz54XKelS12Z4nGMAAHFFoLaN7da5-2ozmvefQ6MGCY8ew62oRYJ_4h9nDyO2HQ33/s800/IMG-20261218-WA0035.jpg" alt="French Fries" loading="lazy" class="w-full h-full object-cover"></div>
+                    <div class="p-5">
+                        <h4 class="text-xl font-semibold text-black mb-1">French Fries</h4>
+                        <p class="text-sm text-black leading-relaxed mb-4">Kentang goreng renyah di luar, lembut di dalam, gurihnya pas. Teman wajib buat ngopi santai.</p>
+                        <div class="text-center pt-3 border-t border-stone-100"><span class="text-black font-serif text-lg font-semibold">15K</span></div>
+                    </div>
+                </article>
+                <article class="menu-card bg-white rounded-2xl overflow-hidden shadow-sm border border-stone-100">
+                    <div class="aspect-[3/4] overflow-hidden bg-stone-100"><img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgYcEmAhOy3gZPZcTfXdvwXLMda4kDD1ypD7CmsNBWGqu9G261d7TeL994EW4TsFDNlDf50Fu9PSR67l2Rewbf_QvnrhHgrfFLDEviLG_x-fBVr6giDLeCZIit4sCpcG8WPGB2c1DvhwLuPeJoOKEAyPuCJT_NbJgGXniQNp14vSvIMSP2k2VWKMpwvupDB/s800/IMG-20261218-WA0011.jpg" alt="Cireng" loading="lazy" class="w-full h-full object-cover"></div>
+                    <div class="p-5">
+                        <h4 class="text-xl font-semibold text-black mb-1">Cireng</h4>
+                        <p class="text-sm text-black leading-relaxed mb-4">Cireng goreng kenyal gurih dengan bumbu rujak pedas manis. Camilan lokal yang selalu nagih.</p>
+                        <div class="text-center pt-3 border-t border-stone-100"><span class="text-black font-serif text-lg font-semibold">15K</span></div>
+                    </div>
+                </article>
+                <article class="menu-card bg-white rounded-2xl overflow-hidden shadow-sm border border-stone-100">
+                    <div class="aspect-[3/4] overflow-hidden bg-stone-100"><img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEg-aw0f6LV8DEznILbuBd-oHxzGdAnb-e8QrvLoC6QpSS45C96ses0vvUh-AW7NUAY-c2a9JsMBPD_PDhfP4NZ1dJxuCpJcsYqXKE8KIeZmxrySz6q-U4KeSN-flDrStq6hdZf6hLBwa1D9l8tQXTwxdCWod502fEqRa-YPxSIymWk6b9I0k0hyATmDMblh/s800/IMG-20261218-WA0012.jpg" alt="Mix Platter" loading="lazy" class="w-full h-full object-cover"></div>
+                    <div class="p-5">
+                        <h4 class="text-xl font-semibold text-black mb-1">Mix Platter</h4>
+                        <p class="text-sm text-black leading-relaxed mb-4">Campuran aneka camilan goreng dalam satu piring, cocok buat sharing bareng teman.</p>
+                        <div class="text-center pt-3 border-t border-stone-100"><span class="text-black font-serif text-lg font-semibold">25K</span></div>
+                    </div>
+                </article>
+            </div>
+
+            <h3 class="text-xl font-serif text-black border-b border-stone-200 pb-3 mb-8 text-center tracking-wide">Add-On</h3>
+            <div class="space-y-8">
+                <article class="menu-card bg-white rounded-2xl overflow-hidden shadow-sm border border-stone-100 p-5">
+                    <h4 class="text-xl font-semibold text-black mb-1">Flavor Syrup</h4>
+                    <p class="text-sm text-black leading-relaxed mb-4">Tambahan sirup rasa buat minumanmu, biar rasanya makin variatif.</p>
+                    <div class="text-center pt-3 border-t border-stone-100"><span class="text-black font-serif text-lg font-semibold">7K</span></div>
+                </article>
+                <article class="menu-card bg-white rounded-2xl overflow-hidden shadow-sm border border-stone-100">
+                    <div class="aspect-[3/4] overflow-hidden bg-stone-100"><img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEj_i8misfOU9bC9DT_ns_ArGOVJqb9dSOC3vJ1oFcj2G0uWroX7lwkbXHhM4gmQUfOxBiy11qEGwYF8cznp3jFRDIqmDPVHYJEd1s0Z6Euu-q3cw0I6NE5_il0uIG-77-KdZVYFPcf6j-dLaxyEGGLY9KLn4ayp_YKA6Jf35E4OT0AUHpbBq1Fb5ErifNiZ/s800/IMG-20261218-WA0037.jpg" alt="Telur Ceplok" loading="lazy" class="w-full h-full object-cover"></div>
+                    <div class="p-5">
+                        <h4 class="text-xl font-semibold text-black mb-1">Telur Ceplok</h4>
+                        <p class="text-sm text-black leading-relaxed mb-4">Telur mata sapi, tambahan simpel buat bikin burger atau camilanmu makin mantap.</p>
+                        <div class="text-center pt-3 border-t border-stone-100"><span class="text-black font-serif text-lg font-semibold">5K</span></div>
+                    </div>
+                </article>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="text-center py-10 border-t border-stone-200 text-black text-sm bg-[#FAFAF9]">
+        <p class="font-serif text-black text-xl mb-4">Setengah Abad Coffee</p>
+        <div class="max-w-md mx-auto px-4 space-y-3">
+            <p class="leading-relaxed">Jl. Panjaitan, Badegan, Melikan Kidul RT 07,<br>Belakang Virenka Gym, Kec. Bantul,<br>Kabupaten Bantul, DIY 55711</p>
+            <div class="pt-4 flex flex-col space-y-3">
+                <a href="https://www.google.com/maps/search/?api=1&query=Setengah+Abad+Coffee" target="_blank" class="inline-flex items-center justify-center space-x-2 text-black hover:underline">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                    <span>Google Maps</span>
+                </a>
+                <a href="https://instagram.com/setengahabadcoffee" target="_blank" class="inline-flex items-center justify-center space-x-2 text-black hover:underline">
+                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                    <span>@setengahabadcoffee</span>
+                </a>
+                <a href="https://wa.me/6281226145391" target="_blank" class="inline-flex items-center justify-center space-x-2 text-black hover:underline">
+                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+                    <span>WhatsApp: 0812-2614-5391</span>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===== SCRIPT ===== -->
+    <script>
+        function openPage(pageName, elmnt) {
+            var i, tabcontent, tablinks;
+            tabcontent = document.getElementsByClassName("page-content");
+            for (i = 0; i < tabcontent.length; i++) { tabcontent[i].classList.add("hidden"); }
+            tablinks = document.getElementsByClassName("tab-btn");
+            for (i = 0; i < tablinks.length; i++) { tablinks[i].classList.remove("text-black", "border-black"); tablinks[i].classList.add("text-stone-400", "border-transparent"); }
+            document.getElementById(pageName).classList.remove("hidden");
+            elmnt.classList.remove("text-stone-400", "border-transparent");
+            elmnt.classList.add("text-black", "border-black");
+            window.scrollTo({ top: 0, behavior: 'smooth' });
         }
-
-        const root = ReactDOM.createRoot(document.getElementById('root'));
-        root.render(<App />);
     </script>
 </body>
 </html>
